@@ -9,17 +9,18 @@ datasource db {
 
 model Department {
   id        Int    @id @default(autoincrement())
-  name      String  @db.VarChar(20)
+  name      String  @db.VarChar(20) @unique
   createTime DateTime @default(now())
   updateTime DateTime @updatedAt
   employees     Employee[]
+  @@map("t_department")
 }
 
 model Employee {
   id         Int       @id @default(autoincrement())
   name      String     @db.VarChar(20)
   phone     String     @db.VarChar(30)  
-
-  deaprtmentId Int
-  department     Department      @relation(fields: [deaprtmentId], references: [id])
+  departmentId Int
+  department     Department      @relation(fields: [departmentId], references: [id])
+  @@map("t_employee")
 }

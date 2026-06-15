@@ -26,12 +26,12 @@ AppDataSource.initialize().then(async () => {
 
     const entityManager = AppDataSource.manager;
 
-    // await entityManager.save(t1);
-    // await entityManager.save(t2);
-    // await entityManager.save(t3);
+    await entityManager.save(t1);
+    await entityManager.save(t2);
+    await entityManager.save(t3);
 
-    // await entityManager.save(a1);
-    // await entityManager.save(a2);
+    await entityManager.save(a1);
+    await entityManager.save(a2);
 
     
     // const article = await entityManager.find(Article, {

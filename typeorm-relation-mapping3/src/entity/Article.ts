@@ -20,6 +20,8 @@ export class Article {
     content: string;
 
     @ManyToMany(() => Tag, (tag)=> tag.articles)
-    @JoinTable()
+    @JoinTable({
+        name: 'article_tags',
+    })
     tags: Tag[]
 }

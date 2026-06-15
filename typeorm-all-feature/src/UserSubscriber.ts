@@ -5,7 +5,7 @@ import { User } from './entity/User';
 export class UserSubscriber implements EntitySubscriberInterface<User> {
  
  listenTo() {
- return User;
+   return User;
  }
  
  beforeInsert(event: InsertEvent<User>) {

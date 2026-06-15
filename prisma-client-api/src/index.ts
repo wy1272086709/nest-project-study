@@ -1,12 +1,12 @@
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient({
-  log: [
-    {
-      emit: 'stdout',
-      level: 'query'
-    },
-  ],
+    log: [
+        {
+            emit: 'stdout',
+            level: 'query'
+        },
+    ],
 });
 
 async function test1() {
@@ -58,7 +58,7 @@ async function test3() {
     console.log(res);
 }
 
-async  function test4() {
+async function test4() {
     const res = await prisma.aaa.findFirst({
         where: {
             email: {
@@ -88,7 +88,7 @@ async  function test4() {
     console.log(res);
 }
 
-async  function test5() {
+async function test5() {
     const res = await prisma.aaa.create({
         data: {
             name: 'kk',
@@ -117,10 +117,10 @@ async function test6() {
 
 async function test7() {
     const res = await prisma.aaa.updateMany({
-        where: { 
+        where: {
             email: {
                 contains: 'xx.com'
-            } 
+            }
         },
         data: { name: '666' },
     });
@@ -133,8 +133,8 @@ async function test8() {
     const res = await prisma.aaa.upsert({
         where: { id: 11 },
         update: { email: 'yy@xx.com' },
-        create: { 
-            id:  11,
+        create: {
+            id: 11,
             name: 'xxx',
             email: 'xxx@xx.com'
         },
@@ -226,18 +226,41 @@ async function test13() {
     const res = await prisma.aaa.groupBy({
         by: ['email'],
         _count: {
-          _all: true
+            _all: true
         },
         _sum: {
-          age: true,
+            age: true,
         },
         having: {
-          age: {
-            _avg: {
-              gt: 2,
-            }
-          },
+            OR: [
+            { age: { _avg: { gt: 2 } } },
+            { email: { contains: 'com' } }
+            ]
         },
+    })
+    const res2 = await prisma.aaa.groupBy({
+        by: ['email'],
+        _count: {
+            _all: true,        // 总记录数
+            age: true          // 有值的 age 记录数
+        },
+        _sum: {
+            age: true,
+            score: true
+        },
+        _avg: {
+            age: true,
+            score: true
+        },
+        _max: {
+            age: true,
+            createdAt: true
+        },
+        _min: {
+            age: true,
+            score: true,
+            createdAt: true
+        }
     })
     console.log(res);
 }

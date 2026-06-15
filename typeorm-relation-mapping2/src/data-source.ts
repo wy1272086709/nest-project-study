@@ -8,7 +8,7 @@ export const AppDataSource = new DataSource({
     host: "localhost",
     port: 3306,
     username: "root",
-    password: "guang",
+    password: "123456",
     database: "typeorm_test",
     synchronize: true,
     logging: true,

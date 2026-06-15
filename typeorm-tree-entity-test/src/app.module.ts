@@ -9,21 +9,21 @@ import { City } from './city/entities/city.entity';
   imports: [
     CityModule,
     TypeOrmModule.forRoot({
-      type: "mysql",
-      host: "localhost",
+      type: 'mysql',
+      host: 'localhost',
       port: 3306,
-      username: "root",
-      password: "guang",
-      database: "tree_test",
+      username: 'root',
+      password: '123456',
+      database: 'tree_test',
       synchronize: true,
       logging: true,
       entities: [City],
       poolSize: 10,
       connectorPackage: 'mysql2',
       extra: {
-          authPlugin: 'sha256_password',
-      }
-    })
+        authPlugin: 'sha256_password',
+      },
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],
